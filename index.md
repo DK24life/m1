@@ -77,7 +77,6 @@ router ospf 1
  network 192.168.99.0/29 area 0
  exit
 
-
 ip nat pool VLAN100 192.168.100.1-192.168.100.30
 ip nat pool VLAN200 192.168.200.1-192.168.200.254
 ip nat pool VLAN999 192.168.99.1-192.168.99.6
@@ -151,7 +150,6 @@ router ospf 1
  network 10.10.10.0/30 area 0
  exit
 
-
 ip nat pool BR-Net 10.0.0.1-10.254.254.254
 ip nat source dynamic inside-to-outside pool BR-Net overload interface isp
 
@@ -184,6 +182,7 @@ reboot
 
 ## BR-CLI
 ```bash
+user:resu > terminal$ su-
 hostnamectl set-hostname BR-CLI.au-team.irpo
 timedatectl set-timezone Europe/Moscow
 
