@@ -162,7 +162,7 @@ root:toor
 hostnamectl set-hostname ISP.au-team.irpo
 timedatectl set-timezone Europe/Moscow
 
-mkdir -p /etc/net/ifaces/ens4 /etc/net/ifaces/ens5
+mkdir /etc/net/ifaces/ens4 /etc/net/ifaces/ens5
 cp /etc/net/ifaces/ens3/options /etc/net/ifaces/ens4/
 cp /etc/net/ifaces/ens3/options /etc/net/ifaces/ens5/
 sed -i 's/BOOTPROTO=static/BOOTPROTO=dhcp/g' /etc/net/ifaces/ens3/options
@@ -186,7 +186,7 @@ user:resu > terminal$ su-
 hostnamectl set-hostname BR-CLI.au-team.irpo
 timedatectl set-timezone Europe/Moscow
 
-mkdir -p /etc/net/ifaces/ens3
+mkdir /etc/net/ifaces/ens3
 sed 's/BOOTPROTO=dhcp/BOOTPROTO=static/gi' /etc/net/ifaces/ens18/options > /etc/net/ifaces/ens3/options
 echo "10.20.30.2/30" > /etc/net/ifaces/ens3/ipv4address
 echo "default via 10.20.30.1" > /etc/net/ifaces/ens3/ipv4route
