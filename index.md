@@ -182,7 +182,16 @@ reboot
 
 ## BR-CLI
 ```bash
-Coming Soon
+hostnamectl set-hostname BR-CLI.au-team.irpo
+timedatectl set-timezone Europe/Moscow
+
+mkdir -p /etc/net/ifaces/ens3
+sed 's/BOOTPROTO=dhcp/BOOTPROTO=static/gi' /etc/net/ifaces/ens18/options > /etc/net/ifaces/ens3/options
+echo "10.20.30.2/30" > /etc/net/ifaces/ens3/ipv4address
+echo "default via 10.20.30.1" > /etc/net/ifaces/ens3/ipv4route
+printf "search au-team.irpo\nnameserver 192.168.100.2\n" > /etc/net/ifaces/ens3/resolv.conf
+
+reboot
 ```
 
 ## BR-FW
