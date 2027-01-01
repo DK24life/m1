@@ -194,19 +194,50 @@ printf "search au-team.irpo\nnameserver 192.168.100.2\n" > /etc/net/ifaces/ens3/
 reboot
 ```
 
-## BR-FW
+## BR-FW (через BR-CLI)
 ```bash
-Coming Soon
+browser > 10.20.30.1:8443
+Admin:IdecoP@ssw0rd
+Управление сервером > Терминал 
+hostnamectl set-hostname BR-FW.au-team.irpo
+Маршрутизация > OSPF
+MD5, Key ID = 1, Пароль = P@ssw0rd > Сохранить
+Локальные интерфейсы > Добавить (OSPF turn ON)
+oif0, 0, Normal, 1 > Добавить
 ```
 
 ## HQ-SW
 ```bash
-Coming Soon
+hostnamectl set-hostname HQ-SW.au-team.irpo
+timedatectl set-timezone Europe/Moscow
+
+apt-get update && apt-get install -y openvswitch
+systemctl enable --now openvswitch
+
+for iface in ens3 ens4 ens5; do
+    mkdir -p /etc/net/ifaces/$iface
+    printf "TYPE=eth\nBOOTPROTO=manual\nONBOOT=yes\n" > /etc/net/ifaces/$iface/options
+done
+systemctl restart network
+
+ovs-vsctl add-br SW
+ovs-vsctl add-port SW ens3 trunk=100,200,999
+ovs-vsctl add-port SW ens4 tag=100
+ovs-vsctl add-port SW ens5 tag=200
+systemctl restart ovs-vswitchd.service
+
+ovs-vsctl show
 ```
 
 ## HQ-CLI
 ```bash
-Coming Soon
+hostnamectl set-hostname HQ-CLI.au-team.irpo
+timedatectl set-timezone Europe/Moscow
+
+mkdir -p /etc/net/ifaces/ens3
+sed 's/BOOTPROTO=static/BOOTPROTO=dhcp/gi' /etc/net/ifaces/ens18/options > /etc/net/ifaces/ens3/options
+
+systemctl restart network
 ```
 
 ## HQ-SRV
