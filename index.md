@@ -5,6 +5,7 @@ title: Module 1
 
 ## HQ-RTR
 ```bash
+admin:admin
 en
 conf t
 hostname HQ-RTR
@@ -97,6 +98,7 @@ write memory
 
 ## BR-RTR
 ```bash
+admin:admin
 en
 conf t
 hostname BR-RTR
@@ -156,7 +158,26 @@ write memory
 
 ## ISP
 ```bash
-Coming Soon
+root:toor
+hostnamectl set-hostname ISP.au-team.irpo
+timedatectl set-timezone Europe/Moscow
+
+mkdir -p /etc/net/ifaces/ens4 /etc/net/ifaces/ens5
+cp /etc/net/ifaces/ens3/options /etc/net/ifaces/ens4/
+cp /etc/net/ifaces/ens3/options /etc/net/ifaces/ens5/
+sed -i 's/BOOTPROTO=static/BOOTPROTO=dhcp/g' /etc/net/ifaces/ens3/options
+echo "172.16.1.1/28" > /etc/net/ifaces/ens4/ipv4address
+echo "172.16.2.1/28" > /etc/net/ifaces/ens5/ipv4address
+
+sed -i 's/net.ipv4.ip_forward = 0/net.ipv4.ip_forward = 1/g' /etc/net/sysctl.conf
+
+apt-get update && apt-get install -y iptables
+iptables -t nat -A POSTROUTING -s 172.16.1.0/28 -o ens3 -j MASQUERADE
+iptables -t nat -A POSTROUTING -s 172.16.2.0/28 -o ens3 -j MASQUERADE
+iptables-save > /etc/sysconfig/iptables
+systemctl enable --now iptables.service
+
+reboot
 ```
 
 ## BR-CLI
