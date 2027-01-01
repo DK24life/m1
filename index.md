@@ -37,7 +37,8 @@ interface isp
 interface tunnel.0
  ip address 10.10.10.1/30
  ip tunnel 172.16.1.2 172.16.2.2 mode gre
- 
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 P@ssw0rd
  exit
 
 port ge0
@@ -74,8 +75,6 @@ router ospf 1
  network 192.168.100.0/27 area 0
  network 192.168.200.0/24 area 0
  network 192.168.99.0/29 area 0
- interface tunnel.0
- ip ospf authentication message-digest-key 1 md5 P@ssw0rd
  exit
 
 
@@ -125,6 +124,7 @@ interface tunnel.0
  ip address 10.10.10.2/30
  ip tunnel 172.16.2.2 172.16.1.2 mode gre
  ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 P@ssw0rd
  exit
 
 port ge0
@@ -149,8 +149,6 @@ router ospf 1
  no passive-interface int1
  network 10.20.10.0/30 area 0
  network 10.10.10.0/30 area 0
- interface tunnel.0
- ip ospf message-digest-key 1 md5 P@ssw0rd
  exit
 
 
