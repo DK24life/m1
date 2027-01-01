@@ -97,7 +97,61 @@ write memory
 
 ## BR-RTR
 ```bash
-Coming Soon
+en
+conf t
+hostname BR-RTR
+ip domain-name au-team.irpo
+ip name-server 192.168.100.2
+ntp timezone utc+3
+
+username net_admin
+ password P@ssw0rd
+ role admin
+
+interface int1
+ ip address 10.20.10.1/30
+ ip nat inside
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 P@ssw0rd
+
+interface isp
+ ip address 172.16.2.2/28
+ ip nat outside
+
+interface tunnel.0
+ ip address 10.10.10.2/30
+ ip tunnel 172.16.2.2 172.16.1.2 mode gre
+ ip ospf message-digest-key 1 md5 P@ssw0rd
+ exit
+
+port ge0
+ service-instance ge0/isp
+  encapsulation untagged
+  connect ip interface isp
+  exit
+
+port ge1
+ service-instance ge1/int1
+  encapsulation untagged
+  connect ip interface int1
+  exit
+ exit
+
+ip route 0.0.0.0/0 172.16.2.1
+
+router ospf 1
+ ospf router-id 10.10.10.2
+ passive-interface default
+ no passive-interface tunnel.0
+ no passive-interface int1
+ network 10.20.10.0/30 area 0
+ network 10.10.10.0/30 area 0
+ exit
+
+ip nat pool BR-Net 10.0.0.1-10.254.254.254
+ip nat source dynamic inside-to-outside pool BR-Net overload interface isp
+
+write memory
 ```
 
 ## ISP
